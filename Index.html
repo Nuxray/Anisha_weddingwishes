@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Wedding Day Anisha &amp; Nidhish | RPA Team</title>
+<style>
+  :root {
+    --bg-gradient: linear-gradient(135deg, #1a0b2e 0%, #3b1245 45%, #7a1c4b 100%);
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --card-border: rgba(255, 215, 130, 0.35);
+    --gold: #ffd97d;
+    --gold-bright: #ffe9a8;
+    --rose: #ff758f;
+    --text-main: #ffffff;
+    --text-muted: #f3dce5;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  canvas#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  .floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .heart-particle {
+    position: absolute;
+    bottom: -40px;
+    font-size: 22px;
+    opacity: 0;
+    animation: floatUp linear forwards;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(0.8) rotate(0deg);
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.85;
+    }
+    85% {
+      opacity: 0.7;
+    }
+    100% {
+      transform: translateY(-110vh) scale(1.25) rotate(25deg);
+      opacity: 0;
+    }
+  }
+
+  .story-container {
+    width: 100%;
+    max-width: 430px;
+    background: var(--card-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid var(--card-border);
+    border-radius: 28px;
+    padding: 22px 22px 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 35px rgba(255, 117, 143, 0.2);
+    position: relative;
+    z-index: 10;
+    animation: cardEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes cardEntrance {
+    from {
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Insta/Reel style progress bar */
+  .story-bars {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .story-bar {
+    height: 3.5px;
+    flex: 1;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .story-bar-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--rose));
+    border-radius: 99px;
+    transform-origin: left;
+    animation: fillBar 4s ease-out forwards;
+  }
+
+  .story-bar:nth-child(2) .story-bar-fill {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes fillBar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* Story header */
+  .story-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .sender-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .avatar-ring {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    padding: 2px;
+    background: linear-gradient(45deg, #ffd97d, #ff758f, #c77dff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .avatar-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #240d38;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .sender-meta h3 {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .verified-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #38bdf8;
+    color: #0f172a;
+    font-size: 10px;
+    font-weight: 900;
+  }
+
+  .sender-meta span {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .status-pill {
+    background: rgba(255, 217, 125, 0.16);
+    border: 1px solid rgba(255, 217, 125, 0.45);
+    color: var(--gold-bright);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.4px;
+  }
+
+  /* Hero section */
+  .hero-badge {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .rings-icon {
+    font-size: 44px;
+    display: inline-block;
+    animation: pulseGlow 2.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 14px rgba(255, 217, 125, 0.55));
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .subtitle {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .couple-names {
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.15;
+    background: linear-gradient(180deg, #ffffff 10%, #ffd97d 95%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+
+  .ampersand {
+    font-style: italic;
+    font-weight: 400;
+    padding: 0 4px;
+  }
+
+  .wedding-date-tag {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  /* Message box */
+  .message-card {
+    background: rgba(18, 6, 32, 0.55);
+    border: 1px solid rgba(255, 217, 125, 0.25);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 18px;
+    position: relative;
+  }
+
+  .quote-mark {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--gold);
+    opacity: 0.5;
+    position: absolute;
+    top: 10px;
+    left: 14px;
+  }
+
+  .message-text {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: #fff8fa;
+    text-align: center;
+    padding: 8px 6px 4px;
+    font-weight: 400;
+  }
+
+  .signature {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.18);
+    text-align: center;
+    font-size: 13px;
+    color: var(--gold-bright);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  /* RPA Workflow Status Widget */
+  .bot-status-box {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 11px 14px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .bot-status-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e2e8f0;
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+    animation: blink 1.5s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  .bot-metric {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: #4ade80;
+    font-weight: 700;
+    font-size: 11.5px;
+  }
+
+  /* Interactive Buttons */
+  .action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.95);
+  }
+
+  .btn-celebrate {
+    background: linear-gradient(135deg, #ffd97d 0%, #f59e0b 100%);
+    color: #240d38;
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+  }
+
+  .btn-love {
+    background: rgba(255, 117, 143, 0.22);
+    border: 1px solid rgba(255, 117, 143, 0.55);
+    color: #ffffff;
+  }
+
+  /* Extra Interactive Wish Pill */
+  .wish-cycler {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--text-muted);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.2s ease;
+  }
+
+  .wish-cycler:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .reaction-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(20, 8, 34, 0.92);
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    padding: 9px 18px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 60;
+    white-space: nowrap;
+  }
+
+  .reaction-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div class="floating-hearts" id="hearts-layer"></div>
+
+<div class="story-container">
+  <div class="story-bars">
+    <div class="story-bar"><div class="story-bar-fill"></div></div>
+    <div class="story-bar"><div class="story-bar-fill"></div></div>
+  </div>
+
+  <div class="story-header">
+    <div class="sender-info">
+      <div class="avatar-ring">
+        <div class="avatar-inner">🤖</div>
+      </div>
+      <div class="sender-meta">
+        <h3>RPA Team <span class="verified-badge">✓</span></h3>
+        <span>Wedding Special • Just now</span>
+      </div>
+    </div>
+    <div class="status-pill">✨ LIVE CELEBRATION</div>
+  </div>
+
+  <div class="hero-badge">
+    <div class="rings-icon">💍</div>
+  </div>
+
+  <div class="subtitle">Happy Married Life</div>
+  <h1 class="couple-names">Anisha <span class="ampersand">&amp;</span> Nidhish</h1>
+  <div class="wedding-date-tag">Celebrating your big day • December 12, 2026</div>
+
+  <div class="message-card">
+    <span class="quote-mark">“</span>
+    <p class="message-text" id="main-message">
+      Congrats on automating your happiness for life, Anisha! Wishing you and Nidhish smooth workflows, zero timeouts, and a lifetime of joy.
+    </p>
+    <div class="signature">— With love &amp; best wishes, RPA Team 🥂</div>
+  </div>
+
+  <div class="bot-status-box">
+    <div class="bot-status-left">
+      <span class="live-dot"></span>
+      <span>Bot Status: <strong>Happily_Ever_After.exe</strong></span>
+    </div>
+    <span class="bot-metric" id="blessings-counter">100% SUCCESS</span>
+  </div>
+
+  <div class="action-row">
+    <button class="btn btn-celebrate" onclick="launchCelebration()">🎉 Pop Confetti</button>
+    <button class="btn btn-love" onclick="sendLoveBurst()">❤️ Send Blessings (<span id="love-count">1</span>)</button>
+  </div>
+
+  <button class="wish-cycler" onclick="cycleBonusNote()">
+    ✨ Tap for another RPA Team blessing note
+  </button>
+</div>
+
+<div class="reaction-toast" id="toast">🎊 Blessing deployed to production!</div>
+
+<script>
+  const canvas = document.getElementById("confetti-canvas");
+  const ctx = canvas.getContext("2d");
+  let confettiPieces = [];
+  let loveCount = 1;
+  let noteIndex = 0;
+
+  const bonusNotes = [
+    "May your marriage run on 99.999% uptime and unlimited laughter!",
+    "Exception handling rule #1: Always resolve disagreements with coffee & hugs.",
+    "No more manual work—your happiness is officially scheduled forever!",
+    "Wishing Anisha & Nidhish endless adventures and zero bugs in life!"
+  ];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  function createConfettiBurst(amount = 110) {
+    const colors = ["#ffd97d", "#ff758f", "#ffffff", "#c77dff", "#4ade80", "#fbbf24"];
+    for (let i = 0; i < amount; i++) {
+      confettiPieces.push({
+        x: canvas.width * (0.2 + Math.random() * 0.6),
+        y: canvas.height * 0.45,
+        w: 6 + Math.random() * 6,
+        h: 10 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 14,
+        vy: -6 - Math.random() * 11,
+        gravity: 0.28 + Math.random() * 0.12,
+        rotation: Math.random() * 360,
+        rotationSpeed: (Math.random() - 0.5) * 12,
+        opacity: 1
+      });
+    }
+  }
+
+  function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = confettiPieces.length - 1; i >= 0; i--) {
+      const p = confettiPieces[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += p.gravity;
+      p.vx *= 0.99;
+      p.rotation += p.rotationSpeed;
+
+      if (p.y > canvas.height + 20) {
+        confettiPieces.splice(i, 1);
+        continue;
+      }
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rotation * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    requestAnimationFrame(animateConfetti);
+  }
+  animateConfetti();
+
+  function spawnFloatingHeart(customEmoji) {
+    const container = document.getElementById("hearts-layer");
+    const heart = document.createElement("div");
+    const emojis = ["❤️", "💖", "✨", "💍", "🥂", "💕"];
+    heart.className = "heart-particle";
+    heart.textContent = customEmoji || emojis[Math.floor(Math.random() * emojis.length)];
+    heart.style.left = (5 + Math.random() * 90) + "%";
+    const duration = 3.5 + Math.random() * 2.5;
+    heart.style.animationDuration = duration + "s";
+    container.appendChild(heart);
+    setTimeout(() => heart.remove(), duration * 1000);
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+
+  function launchCelebration() {
+    createConfettiBurst(130);
+    for (let i = 0; i < 8; i++) {
+      setTimeout(() => spawnFloatingHeart(), i * 110);
+    }
+    showToast("🎉 Happy Wedding Day Anisha & Nidhish!");
+  }
+
+  function sendLoveBurst() {
+    loveCount++;
+    document.getElementById("love-count").textContent = loveCount;
+    for (let i = 0; i < 10; i++) {
+      setTimeout(() => spawnFloatingHeart("💖"), i * 90);
+    }
+    showToast(`❤️ ${loveCount} blessings sent from RPA Team!`);
+  }
+
+  function cycleBonusNote() {
+    const note = bonusNotes[noteIndex % bonusNotes.length];
+    noteIndex++;
+    showToast("🤖 " + note);
+    spawnFloatingHeart("✨");
+  }
+
+  // Initial automatic welcome celebration on load
+  window.addEventListener("load", () => {
+    setTimeout(() => createConfettiBurst(120), 350);
+    setInterval(() => spawnFloatingHeart(), 950);
+  });
+</script>
+</body>
+</html>
